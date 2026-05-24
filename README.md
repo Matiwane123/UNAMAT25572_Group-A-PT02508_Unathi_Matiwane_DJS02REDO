@@ -49,19 +49,28 @@ The component is stateless, reusable, and integrates with the rest of the app by
 ## Project Structure
 
 Code
+
 project-root/
 │
 ├── index.html # Demo page
+
 ├── styles.css # Global styles
+
 ├── src/
+
 │ ├── index.js # App initialization
 │ ├── data.js # Podcast, genre, and season data
+
 │ ├── components/
 │ │ ├── PodcastPreview.js # Web Component
+
 │ │ └── createModal.js # Modal controller
 │ ├── utils/
+
 │ │ ├── DateUtils.js # Date formatting
+
 │ │ └── GenreService.js # Genre name mapping
+
 │ └── views/
 │ └── createGrid.js # Legacy grid
 

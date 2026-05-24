@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DJS02 Podcast Web Component</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Import the Web Component -->
+    <script type="module" src="./src/components/PodcastPreview.js"></script>
+    <script type="module" src="./src/index.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 aria-label="Podcast App home">🎙️ Podcast App</h1>
+      <p>Web Component</p>
+    </header>
+
+    <main id="podcastGrid" class="grid" aria-live="polite">
+      <!-- Example usage of the custom Web Component with real images -->
+      <podcast-preview
+        id="10716"
+        title="Something Was Wrong"
+        cover="https://content.production.cdn.art19.com/images/cc/e5/0a/08/cce50a08-d77d-490e-8c68-17725541b0ca/9dcebd4019d57b9551799479fa226e2a79026be5e2743c7aef19eac53532a29d66954da6e8dbdda8219b059a59c0abe6dba6049892b10dfb2f25ed90d6fe8d9a.jpeg"
+        genres="Personal Growth, Investigative Journalism"
+        seasons="14"
+        updated="2022-11-03T07:00:00.000Z"
+      ></podcast-preview>
+
+      <podcast-preview
+        id="5279"
+        title="American History Tellers"
+        cover="https://content.production.cdn.art19.com/images/a4/8f/53/79/a48f5379-a90e-4197-915c-c0645e0d9336/8d9e6ebc4d65a9575fa626318e426fcf8be7f98ea0c1b7b103de2b32def46ded57537627d80b36f55edf7c9a8ad639bd9816f68c79b56845203a0b5bc4a63a55.png"
+        genres="History"
+        seasons="51"
+        updated="2022-11-02T07:01:00.000Z"
+      ></podcast-preview>
+
+      <podcast-preview
+        id="10539"
+        title="Scamfluencers"
+        cover="https://content.production.cdn.art19.com/images/19/f4/f9/af/19f4f9af-4a18-44e1-a622-726f43feb79d/539a50f79529628dbde7aa116778056619b802bfa0247cb739db907085e0b595a5521efc78faa831ebddc235d69beb27e1e36fd51f825bc888f0c11cccbd9cd8.png"
+        genres="Investigative Journalism"
+        seasons="3"
+        updated="2022-10-24T07:01:00.000Z"
+      ></podcast-preview>
+    </main>
+
+    <!-- Modal for details -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <div class="title-section">
+          <h2 id="modalTitle"></h2>
+          <button class="close-btn" id="closeModal" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+        <div class="banner">
+          <img id="modalImage" class="modal-img" alt="Podcast cover" />
+          <div class="info-section">
+            <h3>Description</h3>
+            <p id="modalDesc"></p>
+            <h3>Genres</h3>
+            <div id="modalGenres" class="tags"></div>
+            <p id="modalUpdated" class="modal-updated-text"></p>
+          </div>
+        </div>
+        <h3>Seasons</h3>
+        <ul id="seasonList" class="season-list"></ul>
+      </div>
+    </div>
+  </body>
+</html>
